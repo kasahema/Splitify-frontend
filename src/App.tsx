@@ -16,6 +16,7 @@ import GroupDetailsPage from "./pages/GroupDetailPage";
 import ExpenseDetailPage from "./pages/ExpenseDetailPage";
 import SettlementDetailPage from "./pages/SettlementDetailPage";
 import Activities from "./pages/ActivitiesPage";
+import NotificationsPage from "./pages/NotificationsPage";
 
 export default function App() {
   return (
@@ -38,6 +39,8 @@ export default function App() {
           <Route path="/expenses/:expenseId" element={<ExpenseDetailPage />} />
           <Route path="/settlements/:settlementId" element={<SettlementDetailPage />}/>
           <Route path="/activities" element={<Activities />}/>
+          <Route path="/notifications" element={<NotificationsPage />} />
+          
         </Route>
       </Route>
 

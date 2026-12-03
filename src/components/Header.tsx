@@ -1,12 +1,15 @@
-import {Button, Dropdown, Avatar } from "antd";
+import {Button, Dropdown, Avatar, Badge, message } from "antd";
 import {
   UserOutlined,
   DownOutlined,
   LogoutOutlined,
   WalletOutlined,
+  BellOutlined,
 } from "@ant-design/icons";
 import type { MenuProps } from "antd";
 import { useNavigate } from "react-router-dom";
+import { getUnreadNotificationCount } from "../services/notificationService";
+import { useEffect, useState } from "react";
 
 export default function Header(){
 
@@ -14,6 +17,20 @@ export default function Header(){
     const user = JSON.parse(
         localStorage.getItem("user") || "null"
     );
+    const [unreadCount, setUnreadCount] = useState(0);
+
+    useEffect(() => {
+    const fetchUnreadCount = async () => {
+        try {
+        const count = await getUnreadNotificationCount();
+        setUnreadCount(count);
+        } catch {
+        message.error("Failed to fetch unread notifications");
+        }
+    };
+
+    fetchUnreadCount();
+    }, []);
 
     const handleLogout = () => {
         localStorage.removeItem("token");
@@ -61,6 +78,15 @@ export default function Header(){
             </div>
 
             <div className="flex items-center gap-5">
+
+                <Badge count={unreadCount} size="small" overflowCount={99}>
+                    <Button
+                        type="text"
+                        shape="circle"
+                        icon={<BellOutlined className="text-xl" />}
+                        onClick={() => navigate("/notifications")}
+                    />
+                </Badge>
 
                 <Dropdown
                 menu={{
